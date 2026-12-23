@@ -1,0 +1,12 @@
+MAX_FILE_SIZE = 10 * 1024 * 1024
+
+CHUNK_SIZE = 140
+CHUNK_OVERLAP = 30
+TOP_K = 4
+
+EMBEDDING_BATCH_SIZE = 16
+
+EMBEDDING_MODEL = "nomic-embed-text"
+LLM_MODEL = "llama3.2:3b"
+
+OLLAMA_URL = "http://localhost:11434"

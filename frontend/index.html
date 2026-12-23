@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>StudyAI — Your AI Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="/">
+          <span class="brand-icon">✦</span>
+          <span>study<span class="brand-accent">ai</span></span>
+        </a>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-button" id="newChat">
+        <span>＋</span> New chat
+        <span class="shortcut">⌘ K</span>
+      </button>
+
+      <div class="sidebar-section">
+        <p class="section-label">YOUR WORKSPACE</p>
+        <div class="document-card" id="documentCard">
+          <div class="document-icon">PDF</div>
+          <div class="document-info">
+            <strong id="documentName">No document yet</strong>
+            <span id="documentStatus">Upload a chapter to begin</span>
+          </div>
+          <span class="status-dot" id="documentDot"></span>
+        </div>
+      </div>
+
+      <div class="sidebar-section history-section">
+        <p class="section-label">RECENT CHATS</p>
+        <div id="historyList" class="history-list">
+          <p class="empty-history">Your conversations will appear here.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="local-status">
+          <span class="green-dot"></span>
+          <span>Local AI · Private workspace</span>
+        </div>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div>
+            <strong>StudyAI</strong>
+            <span>Your personal tutor</span>
+          </div>
+          <span class="profile-sparkle">✦</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="openSidebar" aria-label="Open sidebar">☰</button>
+          <div class="model-selector">
+            <span class="model-icon">✦</span>
+            <span>StudyAI Tutor</span>
+            <span class="model-tag">LOCAL</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="connection-indicator"><span class="green-dot"></span> Ready to learn</span>
+          <button class="icon-button" id="clearChat" title="Clear conversation" aria-label="Clear conversation">↻</button>
+        </div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+        <div class="chat-content">
+
+          <section class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-symbol"><span>✦</span></div>
+            <p class="eyebrow">YOUR PERSONAL AI LEARNING SPACE</p>
+            <h1>Understand more.<br><span>Memorize less.</span></h1>
+            <p class="welcome-description">
+              Upload your chapter and ask anything. I'll help you understand
+              concepts using the material you're studying.
+            </p>
+
+            <div class="welcome-actions">
+              <button class="suggestion-card" data-question="Explain the main concepts in my uploaded chapter.">
+                <span class="suggestion-icon">✧</span>
+                <span><strong>Explore the chapter</strong><small>Get a simple overview of the topic</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-question="Explain the most important concepts step by step.">
+                <span class="suggestion-icon">⌘</span>
+                <span><strong>Learn step by step</strong><small>Break difficult ideas into simple steps</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-question="Give me important exam questions from this chapter.">
+                <span class="suggestion-icon">✎</span>
+                <span><strong>Prepare for exams</strong><small>Practice questions from your material</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-question="Give me a short summary of this chapter.">
+                <span class="suggestion-icon">▤</span>
+                <span><strong>Summarize the chapter</strong><small>Review the key points quickly</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="messages" id="messages"></div>
+          <div class="typing-row hidden" id="typingIndicator">
+            <div class="assistant-avatar">✦</div>
+            <div class="typing-bubble"><span></span><span></span><span></span></div>
+            <span class="typing-label">Thinking through your question...</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="upload-panel hidden" id="uploadPanel">
+          <div class="upload-panel-icon">PDF</div>
+          <div class="upload-panel-copy">
+            <strong id="uploadTitle">Upload your chapter</strong>
+            <span id="uploadDescription">Choose a text-based PDF · Max 10 MB</span>
+          </div>
+          <label class="upload-button" for="pdfInput" id="browseLabel">Browse files</label>
+          <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden>
+          <button class="icon-button upload-close" id="closeUpload" aria-label="Close upload panel">✕</button>
+        </div>
+
+        <div class="composer" id="composer">
+          <button class="attach-button" id="attachButton" title="Upload a PDF" aria-label="Upload a PDF">＋</button>
+          <textarea id="questionInput" rows="1" placeholder="Ask anything about your chapter..." aria-label="Your question"></textarea>
+          <button class="send-button" id="sendButton" aria-label="Send message" disabled>
+            <span>↑</span>
+          </button>
+        </div>
+        <div class="composer-meta">
+          <span><span class="green-dot"></span> Answers grounded in your uploaded PDF</span>
+          <span>Study smarter, not harder ✦</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

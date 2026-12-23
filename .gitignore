@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+
+data/uploads/*
+data/vectors/*
+data/images/*
+
+!data/uploads/.gitkeep
+!data/vectors/.gitkeep
+!data/images/.gitkeep
